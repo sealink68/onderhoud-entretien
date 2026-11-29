@@ -33,11 +33,21 @@
       '<label class="lbl" for="lnm">' + x.last + '</label><input id="lnm" autocomplete="family-name" autocapitalize="words" placeholder="' + esc(x.lastPh) + '">' +
       '<p class="hint">' + x.initials + ': <b id="ini"></b></p><div id="err"></div>' +
       instButtons(x) +
+      techSetupBox(x) +
       '<p class="note">' + esc(OE.devText(OE.T.nl.techFolder)) + "<br>" + esc(OE.devText(OE.T.fr.techFolder)) + "</p>" +
       '<div class="btns">' + (first ? "" : '<button class="btn sec" id="bk">‹ ' + x.back + "</button>") +
       '<button class="btn pri" id="go">' + (first ? x.techStart : x.techSave) + "</button></div>";
     var fn = $("fn"), ln = $("lnm");
     fn.value = S.tech.first; ln.value = S.tech.last;
+    if (!S.tech.first && !S.tech.last) {
+      var tsName = window.TechSetup && TechSetup.read && TechSetup.read();
+      var full = tsName && String(tsName.name || "").trim();
+      if (full) {
+        var bits = full.split(/\s+/);
+        fn.value = bits[0] || "";
+        if (bits.length > 1) ln.value = bits.slice(1).join(" ");
+      }
+    }
     function upd() { $("ini").textContent = OE.initials(fn.value, ln.value) || "–"; }
     fn.oninput = ln.oninput = upd; upd();
     function store() {
@@ -46,7 +56,18 @@
     }
     OE.bind("bk", function () { OE.go("mode", -1); });
     OE.bind("go", function () { if (!store()) return; OE.go("mode"); });
+    OE.bind("tsclear", function () { if (window.TechSetup) TechSetup.clear(); OE.render(1); });
   };
+  /* Read-only TechTip card. Hidden when there is no setup (iPhone/iPad stay exactly as before). */
+  function techSetupBox(x) {
+    var ts = window.TechSetup && TechSetup.read && TechSetup.read();
+    if (!ts) return "";
+    var rows = [];
+    function add(k, label) { if (ts[k]) rows.push("<b>" + esc(label) + "</b> " + esc(ts[k])); }
+    add("name", x.techDataName); add("email", x.techDataMail); add("lang", x.techDataLang); add("techType", x.techDataType); add("pc", "PC");
+    if (!rows.length) return "";
+    return '<div class="techsetup" id="techsetup"><p class="lbl">' + esc(x.techData) + '</p><p class="hint">' + rows.join("<br>") + '</p><button type="button" class="small" id="tsclear">' + esc(x.techDataClear) + "</button></div>";
+  }
 
   /* ---------- 3. 1 or more devices ---------- */
   SC.mode = function () {
