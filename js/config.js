@@ -4,6 +4,8 @@
 var OE = window.OE = window.OE || {};
 OE.CFG = {
   APP: "Onderhoud_Entretien",
+  /* SHA-256 hex of "dk-apps-gate:" + the access code. The code itself is not stored. */
+  accessHash: "c501cc5bc08c04549037c86cfb1a344305446ff5e5fcd1801f8ae7d14b216b59",
   API: "https://onderhoud-api.sealink68.workers.dev",
   TRANSLATE_PROXY: "https://werkrapport-translate.sealink68.workers.dev",
   MYMEMORY: "https://api.mymemory.translated.net/get",
@@ -82,6 +84,7 @@ OE.DISC = "Automatische vertaling – gelieve na te kijken / Traduction automati
 OE.T = {
   nl: {
     title: "Onderhoud", back: "Terug", next: "Volgende", yes: "Ja", no: "Nee", cancel: "Annuleren",
+    gateTitle: "Toegangscode", gateText: "Vul de code in om de app te openen.", gatePh: "Code", gateOpen: "Openen", gateWrong: "Verkeerde code.", gateLock: "Vergrendelen",
     langH: "Kies je taal", langP: "Choisissez votre langue",
     langNl: "Onderhoudsverslag · met Franse vertaling", langFr: "Rapport d’entretien",
     techH: "Technieker", techP: "Eenmalig in te vullen. Je initialen worden afgeleid uit je naam.",
@@ -123,6 +126,7 @@ OE.T = {
   },
   fr: {
     title: "Entretien", back: "Retour", next: "Suivant", yes: "Oui", no: "Non", cancel: "Annuler",
+    gateTitle: "Code d’accès", gateText: "Saisissez le code pour ouvrir l’application.", gatePh: "Code", gateOpen: "Ouvrir", gateWrong: "Code incorrect.", gateLock: "Verrouiller",
     langH: "Choisissez votre langue", langP: "Kies je taal",
     langNl: "Onderhoudsverslag · met Franse vertaling", langFr: "Rapport d’entretien",
     techH: "Technicien", techP: "À remplir une seule fois. Vos initiales sont dérivées de votre nom.",

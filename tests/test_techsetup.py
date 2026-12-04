@@ -13,20 +13,20 @@ def b64url(obj):
 
 SETUP = {"v": 1, "lang": "fr", "name": "Jan Peeters", "email": "jan.peeters@dormakaba.com", "techType": "ESA", "pc": "BEL-LT-TEST", "winUser": "test"}
 
-def ctx(b):
-  c = b.chromium.launch().new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+def unlock(c):
+  c.add_init_script("localStorage.setItem('dk.gate.unlocked','c501cc5bc08c04549037c86cfb1a344305446ff5e5fcd1801f8ae7d14b216b59')")
   return c
 
 with sync_playwright() as p:
   br = p.chromium.launch()
   # without setup: language screen, no tech card
-  c = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+  c = unlock(br.new_context(viewport={"width": 390, "height": 844}, service_workers="block"))
   pg = c.new_page(); pg.goto(U); pg.wait_for_function("window.OE && window.TechSetup")
   chk(pg.evaluate("OE.S.lang") is None and pg.locator("#fn").count() == 0 and pg.locator("#techsetup").count() == 0, "no setup: language screen, no Tech-gegevens")
   c.close()
 
   # valid setup
-  c = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+  c = unlock(br.new_context(viewport={"width": 390, "height": 844}, service_workers="block"))
   pg = c.new_page()
   pg.goto(U + "?setup=" + b64url(SETUP)); pg.wait_for_function("window.OE && window.TechSetup")
   pg.wait_for_selector("#fn")
@@ -43,7 +43,7 @@ with sync_playwright() as p:
   c.close()
 
   # existing name is not overwritten
-  c = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+  c = unlock(br.new_context(viewport={"width": 390, "height": 844}, service_workers="block"))
   pg = c.new_page()
   pg.goto(U); pg.wait_for_function("window.OE")
   pg.evaluate("""()=>{localStorage.setItem('oe_state_v1', JSON.stringify({lang:'nl', tech:{first:'Ann', last:'Peeters'}, screen:'tech'}))}""")
@@ -55,7 +55,7 @@ with sync_playwright() as p:
   c.close()
 
   # invalid payload ignored
-  c = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+  c = unlock(br.new_context(viewport={"width": 390, "height": 844}, service_workers="block"))
   pg = c.new_page(); pg.goto(U + "?setup=$$$"); pg.wait_for_function("window.OE")
   chk(pg.evaluate("TechSetup.read()") is None and pg.evaluate("OE.S.lang") is None, "invalid setup ignored")
   c.close()

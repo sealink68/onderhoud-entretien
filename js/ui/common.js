@@ -14,7 +14,9 @@
     var S = OE.S, L = S.lang || "nl";
     OE.$("title").textContent = OE.T[L].title; document.title = OE.CFG.APP; document.documentElement.lang = L;
     [].forEach.call(document.querySelectorAll("#seg button"), function (b) { b.classList.toggle("on", b.dataset.l === S.lang); });
-    OE.$("seg").style.visibility = S.lang ? "visible" : "hidden";
+    OE.$("seg").style.visibility = (S.lang || document.body.classList.contains("locked")) ? "visible" : "hidden";
+    var lock = OE.$("lock");
+    if (lock) { lock.title = OE.T[L].gateLock; lock.setAttribute("aria-label", OE.T[L].gateLock); }
     OE.updateTip(); if (OE.outbox) OE.outbox.status(); OE.fitBrand();
   };
   /* dormakaba logo: full word mark only when it fits next to the title, else just the red symbol. */
@@ -33,7 +35,14 @@
   window.addEventListener("resize", function () { OE.fitBrand(); });
   OE.anim = function (dir) { var c = OE.$("card"); c.classList.remove("slide-in-r", "slide-in-l"); void c.offsetWidth; c.classList.add(dir < 0 ? "slide-in-l" : "slide-in-r"); };
   OE.render = function (dir) {
-    var S = OE.S; OE.hdr(); OE.$("top").innerHTML = "";
+    var open = OE.gateOn ? OE.gateOn() : true;
+    document.body.classList.toggle("locked", !open);
+    var lock = OE.$("lock");
+    if (lock) lock.hidden = !open;
+    var S = OE.S; OE.hdr();
+    if (!open) { if (OE.showGate) OE.showGate(); return; }
+    var g = OE.$("gate"); if (g) g.hidden = true;
+    OE.$("top").innerHTML = "";
     if (OE.mem && OE.mem.ocr && OE.screens.ocr) { OE.screens.ocr(); OE.anim(dir || 1); OE.fitAll(); window.scrollTo(0, 0); return; }
     if (!S.lang) S.screen = "lang";
     else if ((!S.tech.first || !S.tech.last) && S.screen !== "lang") S.screen = "tech";

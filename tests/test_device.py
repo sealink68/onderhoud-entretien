@@ -52,7 +52,7 @@ with sync_playwright() as p:
     touch = mtp > 0
     c = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, has_touch=touch, is_mobile=touch and kind != "other" or name == "android", user_agent=ua, service_workers="block")
     c.add_init_script("Object.defineProperty(Navigator.prototype,'platform',{get:()=>%s});Object.defineProperty(Navigator.prototype,'maxTouchPoints',{get:()=>%d});"
-                      "window.OE_SHORTCUT_HOOK=function(u){(window.__sc=window.__sc||[]).push(u)};localStorage.setItem('oe_tip_hide',String(Date.now()+9e9));" % (json.dumps(plat), mtp))
+                      "window.OE_SHORTCUT_HOOK=function(u){(window.__sc=window.__sc||[]).push(u)};localStorage.setItem('oe_tip_hide',String(Date.now()+9e9));localStorage.setItem('dk.gate.unlocked','c501cc5bc08c04549037c86cfb1a344305446ff5e5fcd1801f8ae7d14b216b59');" % (json.dumps(plat), mtp))
     c.route("**/onderhoud-api.sealink68.workers.dev/**", api); c.route("**/werkrapport-translate.sealink68.workers.dev/**", down); c.route("**/api.mymemory.translated.net/**", down)
     pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(U); pg.wait_for_function("window.OE && OE.deviceKind")

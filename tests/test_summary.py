@@ -8,7 +8,7 @@ with sync_playwright() as p:
   b = p.chromium.launch()
   for name, vp in (("iphone", (390, 844)), ("ipad", (820, 1180))):
     pg = b.new_page(viewport={"width": vp[0], "height": vp[1]}); pg.route("**workers.dev/**", lambda r: r.abort())
-    pg.add_init_script("localStorage.setItem('oe_tip_hide',String(Date.now()+9e9))"); pg.goto("http://localhost:8817/index.html"); pg.wait_for_load_state("load")
+    pg.add_init_script("localStorage.setItem('oe_tip_hide',String(Date.now()+9e9));localStorage.setItem('dk.gate.unlocked','c501cc5bc08c04549037c86cfb1a344305446ff5e5fcd1801f8ae7d14b216b59')"); pg.goto("http://localhost:8817/index.html"); pg.wait_for_load_state("load")
     for n, rem in ((1, 0), (3, 1), (3, 3)):
       s = pg.evaluate("""([n,rem])=>{var A=OE.QUESTIONS.map(function(){return {ok:true,text:'',photos:[]}});
         var ds=[];for(var i=0;i<n;i++){var a=JSON.parse(JSON.stringify(A));if(i<rem)a[1]={ok:false,text:'x',photos:[]};ds.push({dossier:'D'+(i+1),answers:a,extra:'',lang:'nl'})}

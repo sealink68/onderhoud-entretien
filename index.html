@@ -13,38 +13,47 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=2026.11.29-1">
+<link rel="stylesheet" href="css/style.css?v=2026.12.04-1">
 </head>
-<body>
+<body class="locked">
 <div class="app">
-<header><div class="hl"><span class="brand" role="img" aria-label="dormakaba"><img class="bf" src="img/dormakaba-logo.svg" width="129" height="14" alt=""><img class="bm" src="img/dormakaba-mark.svg" width="24" height="15" alt=""></span><h1 id="title">Onderhoud</h1></div><div class="hr"><div class="seg" id="seg"><button data-l="nl">NL</button><button data-l="fr">FR</button></div><button type="button" class="help" id="help" aria-label="Help / Aide">?</button></div></header>
+<header><div class="hl"><span class="brand" role="img" aria-label="dormakaba"><img class="bf" src="img/dormakaba-logo.svg" width="129" height="14" alt=""><img class="bm" src="img/dormakaba-mark.svg" width="24" height="15" alt=""></span><h1 id="title">Onderhoud</h1></div><div class="hr"><div class="seg" id="seg"><button data-l="nl">NL</button><button data-l="fr">FR</button></div><button type="button" class="lock" id="lock" hidden>🔒</button><button type="button" class="help" id="help" aria-label="Help / Aide">?</button></div></header>
+<div id="gate">
+<form id="gateform" class="gatebox" autocomplete="off">
+<h2 id="gatet"></h2>
+<p id="gatep"></p>
+<input id="gatein" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<div class="btns"><button type="submit" class="btn pri" id="gateopen"></button></div>
+<div id="gateerr"></div>
+</form>
+</div>
 <div id="tip" class="tip" hidden><p id="tiptext"></p><button type="button" id="tipx" aria-label="Sluiten">×</button></div>
 <div id="obx" class="obx" hidden></div>
 <div id="top"></div>
 <div class="card" id="card"></div>
-<p class="ver" id="ver">v2026.11.29-1</p>
+<p class="ver" id="ver">v2026.12.04-1</p>
 </div>
 <input id="ocrfile" class="filepick" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
 <div id="modal" class="modal" hidden></div>
 <!-- Classic scripts (no build step, works on GitHub Pages and file://). Order matters. -->
-<script src="js/techsetup.js?v=2026.11.29-1"></script>
-<script src="js/vendor/jspdf.umd.min.js?v=2026.11.29-1"></script>
-<script src="js/servicemax.js?v=2026.11.29-1"></script>
-<script src="js/config.js?v=2026.11.29-1"></script>
-<script src="js/i18n.js?v=2026.11.29-1"></script>
-<script src="js/storage.js?v=2026.11.29-1"></script>
-<script src="js/api.js?v=2026.11.29-1"></script>
-<script src="js/translate.js?v=2026.11.29-1"></script>
-<script src="js/photos.js?v=2026.11.29-1"></script>
-<script src="js/annot.js?v=2026.11.29-1"></script>
-<script src="js/outbox.js?v=2026.11.29-1"></script>
-<script src="js/report.js?v=2026.11.29-1"></script>
-<script src="js/summary.js?v=2026.11.29-1"></script>
-<script src="js/pdf.js?v=2026.11.29-1"></script>
-<script src="js/platform.js?v=2026.11.29-1"></script>
-<script src="js/ui/common.js?v=2026.11.29-1"></script>
-<script src="js/ui/screens.js?v=2026.11.29-1"></script>
-<script src="js/ocr.js?v=2026.11.29-1"></script>
-<script src="js/app.js?v=2026.11.29-1"></script>
+<script src="js/techsetup.js?v=2026.12.04-1"></script>
+<script src="js/vendor/jspdf.umd.min.js?v=2026.12.04-1"></script>
+<script src="js/servicemax.js?v=2026.12.04-1"></script>
+<script src="js/config.js?v=2026.12.04-1"></script>
+<script src="js/i18n.js?v=2026.12.04-1"></script>
+<script src="js/storage.js?v=2026.12.04-1"></script>
+<script src="js/api.js?v=2026.12.04-1"></script>
+<script src="js/translate.js?v=2026.12.04-1"></script>
+<script src="js/photos.js?v=2026.12.04-1"></script>
+<script src="js/annot.js?v=2026.12.04-1"></script>
+<script src="js/outbox.js?v=2026.12.04-1"></script>
+<script src="js/report.js?v=2026.12.04-1"></script>
+<script src="js/summary.js?v=2026.12.04-1"></script>
+<script src="js/pdf.js?v=2026.12.04-1"></script>
+<script src="js/platform.js?v=2026.12.04-1"></script>
+<script src="js/ui/common.js?v=2026.12.04-1"></script>
+<script src="js/ui/screens.js?v=2026.12.04-1"></script>
+<script src="js/ocr.js?v=2026.12.04-1"></script>
+<script src="js/app.js?v=2026.12.04-1"></script>
 </body>
 </html>

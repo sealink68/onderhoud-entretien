@@ -49,7 +49,7 @@ def mymemory(route): route.fulfill(status=500, headers=H, body="down")
 def ctx(b, vw, vh, dpr=3):
   c = b.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=dpr, has_touch=True, is_mobile=True, service_workers="block",
                     user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1")
-  c.add_init_script("window.OE_SHORTCUT_HOOK=function(u){(window.__sc=window.__sc||[]).push(u)}; localStorage.setItem('oe_tip_hide',String(Date.now()+9e9));")
+  c.add_init_script("window.OE_SHORTCUT_HOOK=function(u){(window.__sc=window.__sc||[]).push(u)}; localStorage.setItem('oe_tip_hide',String(Date.now()+9e9));localStorage.setItem('dk.gate.unlocked','c501cc5bc08c04549037c86cfb1a344305446ff5e5fcd1801f8ae7d14b216b59');")
   c.route("**/onderhoud-api.sealink68.workers.dev/**", api)
   c.route("**/werkrapport-translate.sealink68.workers.dev/**", proxy)
   c.route("**/api.mymemory.translated.net/**", mymemory)
